@@ -4,235 +4,273 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOP SPIN | Ширээ захиалга</title>
+<title>TOP SPIN - Захиалга</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10131c;color:#f5f6fa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:#191e2b;padding:24px 18px;text-align:center;border-bottom:1px solid #303747}
-.logo{font-size:32px;font-weight:900;letter-spacing:3px;color:#fff}
+body{margin:0;background:#10131c;color:#f5f6fa;font-family:Arial,sans-serif}
+header{background:#191e2b;padding:25px 15px;text-align:center;border-bottom:1px solid #303747}
+.logo{font-size:34px;font-weight:900;letter-spacing:3px}
 .logo span{color:#ff654f}
-header p{color:#aeb6c7;margin:7px 0 0}
+header p{color:#aeb6c7;margin:8px 0 0}
 main{max-width:650px;margin:auto;padding:18px}
 .card{background:#1a2030;border:1px solid #30394d;border-radius:17px;padding:18px;margin-bottom:16px}
 h2{font-size:18px;margin:0 0 15px}
 .sub{color:#9da8bc;font-size:13px;margin:-8px 0 14px}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #414b60;background:#101521;color:white;font-size:16px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #414b60;background:#101521;color:white;font-size:16px}
+input:focus{outline:2px solid #ff654f}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.table,.time{border:1px solid #46516a;background:#242c3d;color:white;padding:15px 5px;border-radius:11px;font-size:15px;font-weight:700}
+.table,.time{border:1px solid #46516a;background:#242c3d;color:white;padding:15px 5px;border-radius:11px;font-size:15px;font-weight:bold}
 .table.selected,.time.selected{background:#ff654f;border-color:#ff654f;color:white}
-.time:disabled{opacity:.3}
+.summary{display:flex;justify-content:space-between;align-items:center;margin:12px 0;color:#c5ccda;gap:10px}
 .price{font-size:27px;font-weight:900;color:#ff806d}
-.summary{display:flex;justify-content:space-between;align-items:center;margin:10px 0;color:#c5ccda}
-button{cursor:pointer}
-.submit{width:100%;padding:16px;border:0;border-radius:12px;background:#ff654f;color:white;font-size:17px;font-weight:800}
-.submit:active{opacity:.8}
-.note{font-size:12px;color:#98a3b8;line-height:1.6;margin-top:12px}
-footer{text-align:center;color:#7f899d;padding:15px;font-size:12px}
+.submit{width:100%;padding:16px;border:0;border-radius:12px;background:#ff654f;color:white;font-size:17px;font-weight:800;margin-top:10px}
+.note{font-size:12px;color:#98a3b8;line-height:1.6}
+footer{text-align:center;color:#7f899d;padding:18px;font-size:12px}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">TOP <span>SPIN</span></div>
-  <p>Ширээний теннисний цаг захиалга</p>
+ <div class="logo">TOP <span>SPIN</span></div>
+ <p>Ширээний теннисний цаг захиалга</p>
 </header>
 
 <main>
-  <div class="card">
-    <h2>📅 Өдөр сонгох</h2>
-    <input type="date" id="date">
-    <p class="note" id="scheduleText"></p>
-  </div>
 
-  <div class="card">
-    <h2>🏓 Ширээ сонгох</h2>
-    <p class="sub">Нэг эсвэл хэд хэдэн ширээ сонгож болно.</p>
-    <div class="grid" id="tables"></div>
-  </div>
+ <div class="card">
+  <h2>📱 Утасны дугаар</h2>
+  <p class="sub">Холбогдох утасны дугаараа оруулна уу.</p>
+  <input type="tel" id="phone" maxlength="8"
+  inputmode="numeric" placeholder="Жишээ: 99112233">
+ </div>
 
-  <div class="card">
-    <h2>🕒 Цаг сонгох</h2>
-    <p class="sub">Зэрэгцээ цагуудыг сонгоно. Жишээ: 13:00 + 14:00 = 2 цаг.</p>
-    <div class="grid" id="times"></div>
-    <p class="note" id="durationText">Одоогоор цаг сонгоогүй байна.</p>
-  </div>
+ <div class="card">
+  <h2>📅 Өдөр сонгох</h2>
+  <input type="date" id="date">
+  <p class="note" id="scheduleText"></p>
+ </div>
 
-  <div class="card">
-    <h2>💰 Захиалгын дүн</h2>
-    <div class="summary">
-      <span>Сонгосон ширээ</span>
-      <b id="tableCount">0</b>
-    </div>
-    <div class="summary">
-      <span>Захиалсан хугацаа</span>
-      <b id="duration">0 цаг</b>
-    </div>
-    <div class="summary">
-      <span>Нэг ширээ / 1 цаг</span>
-      <b>20,000₮</b>
-    </div>
-    <hr style="border-color:#30394d">
-    <div class="summary">
-      <b>Нийт төлбөр</b>
-      <div class="price" id="total">0₮</div>
-    </div>
-    <button class="submit" onclick="sendBooking()">Захиалгын хүсэлт илгээх</button>
-    <p class="note">Төлбөрийг бэлнээр эсвэл банкны шилжүүлгээр хийх боломжтой. Захиалга админы шалгалт, баталгаажуулалтын дараа хүчинтэй болно.</p>
+ <div class="card">
+  <h2>🏓 Ширээ сонгох</h2>
+  <p class="sub">Нэг эсвэл хэд хэдэн ширээ сонгоно.</p>
+  <div class="grid" id="tables"></div>
+ </div>
+
+ <div class="card">
+  <h2>🕒 Цаг сонгох</h2>
+  <p class="sub">Дараалсан цагуудыг сонгоно. Жишээ: 13:00 + 14:00 = 2 цаг.</p>
+  <div class="grid" id="times"></div>
+  <p class="note" id="durationText">Одоогоор цаг сонгоогүй байна.</p>
+ </div>
+
+ <div class="card">
+  <h2>💰 Захиалгын дүн</h2>
+  <div class="summary">
+   <span>Утас</span>
+   <b id="phoneSummary">Оруулаагүй</b>
   </div>
+  <div class="summary">
+   <span>Сонгосон ширээ</span>
+   <b id="tableCount">0 ширээ</b>
+  </div>
+  <div class="summary">
+   <span>Захиалсан хугацаа</span>
+   <b id="duration">0 цаг</b>
+  </div>
+  <div class="summary">
+   <span>Нэг ширээ / 1 цаг</span>
+   <b>20,000₮</b>
+  </div>
+  <hr style="border-color:#30394d">
+  <div class="summary">
+   <b>Нийт төлбөр</b>
+   <div class="price" id="total">0₮</div>
+  </div>
+  <button class="submit" onclick="sendBooking()">Захиалгын хүсэлт илгээх</button>
+  <p class="note">
+   Захиалга админы шалгалтаар баталгаажна.
+   Төлбөрийг бэлнээр эсвэл банкны шилжүүлгээр төлнө.
+  </p>
+ </div>
+
 </main>
 
 <footer>© TOP SPIN TABLE TENNIS</footer>
 
 <script>
-const PRICE = 20000;
-let selectedTables = [];
-let selectedTimes = [];
+const PRICE=20000;
+let selectedTables=[];
+let selectedTimes=[];
 
-const tableArea = document.getElementById("tables");
-const timeArea = document.getElementById("times");
-const dateInput = document.getElementById("date");
+const tableArea=document.getElementById("tables");
+const timeArea=document.getElementById("times");
+const dateInput=document.getElementById("date");
+const phoneInput=document.getElementById("phone");
 
 for(let i=1;i<=6;i++){
-  const btn=document.createElement("button");
-  btn.className="table";
-  btn.textContent="Ширээ "+i;
-  btn.onclick=()=>{
-    if(selectedTables.includes(i)){
-      selectedTables=selectedTables.filter(x=>x!==i);
-    }else{
-      selectedTables.push(i);
-    }
-    renderTables();
-    updateTotal();
-  };
-  tableArea.appendChild(btn);
+ const btn=document.createElement("button");
+ btn.className="table";
+ btn.textContent="Ширээ "+i;
+ btn.type="button";
+ btn.onclick=()=>{
+  if(selectedTables.includes(i)){
+   selectedTables=selectedTables.filter(x=>x!==i);
+  }else{
+   selectedTables.push(i);
+  }
+  renderTables();
+  updateTotal();
+ };
+ tableArea.appendChild(btn);
 }
 
 function renderTables(){
-  [...tableArea.children].forEach((btn,index)=>{
-    btn.classList.toggle("selected",selectedTables.includes(index+1));
-  });
+ [...tableArea.children].forEach((btn,index)=>{
+  btn.classList.toggle("selected",selectedTables.includes(index+1));
+ });
 }
 
 function getSchedule(){
-  const d=new Date(dateInput.value+"T12:00:00");
-  const day=d.getDay();
+ const d=new Date(dateInput.value+"T12:00:00");
+ const day=d.getDay();
 
-  if(day===6) return {start:13,end:20,label:"Бямба гараг: 13:00–20:00"};
-  if(day===0) return {start:12,end:20,label:"Ням гараг: 12:00–20:00"};
-  return {start:13,end:20,label:"Даваа–Баасан: 13:00–20:00 (админ баталгаажуулна)"};
+ if(day===6)return {start:13,end:20,label:"Бямба гараг: 13:00–20:00"};
+ if(day===0)return {start:12,end:20,label:"Ням гараг: 12:00–20:00"};
+ return {start:13,end:20,label:"Даваа–Баасан: 13:00–20:00. Админтай баталгаажуулна."};
 }
 
 function renderTimes(){
-  const schedule=getSchedule();
-  timeArea.innerHTML="";
-  selectedTimes=[];
+ const schedule=getSchedule();
+ timeArea.innerHTML="";
+ selectedTimes=[];
 
-  document.getElementById("scheduleText").textContent=
-    schedule.label+" · Сул цагийг админ баталгаажуулна.";
+ document.getElementById("scheduleText").textContent=schedule.label;
 
-  for(let h=schedule.start;h<schedule.end;h++){
-    const time=String(h).padStart(2,"0")+":00";
-    const btn=document.createElement("button");
-    btn.className="time";
-    btn.textContent=time;
-    btn.onclick=()=>toggleTime(h);
-    timeArea.appendChild(btn);
-  }
-  updateTotal();
+ for(let h=schedule.start;h<schedule.end;h++){
+  const btn=document.createElement("button");
+  btn.className="time";
+  btn.type="button";
+  btn.textContent=String(h).padStart(2,"0")+":00";
+  btn.onclick=()=>toggleTime(h);
+  timeArea.appendChild(btn);
+ }
+ updateTotal();
 }
 
 function toggleTime(hour){
-  if(selectedTimes.includes(hour)){
-    const min=Math.min(...selectedTimes);
-    const max=Math.max(...selectedTimes);
+ if(selectedTimes.includes(hour)){
+  const min=Math.min(...selectedTimes);
+  const max=Math.max(...selectedTimes);
 
-    if(hour!==min && hour!==max){
-      alert("Зөвхөн эхний эсвэл сүүлийн цагийг хасаж болно. Цагууд дараалсан байх ёстой.");
-      return;
-    }
-    selectedTimes=selectedTimes.filter(x=>x!==hour);
-  }else{
-    if(selectedTimes.length===0){
-      selectedTimes=[hour];
-    }else{
-      const min=Math.min(...selectedTimes);
-      const max=Math.max(...selectedTimes);
-      if(hour===min-1 || hour===max+1){
-        selectedTimes.push(hour);
-      }else{
-        alert("Дараалсан цаг сонгоно уу. Жишээ нь 13:00, 14:00, 15:00.");
-        return;
-      }
-    }
+  if(hour!==min && hour!==max){
+   alert("Цагууд дараалсан байх ёстой.");
+   return;
   }
-  selectedTimes.sort((a,b)=>a-b);
-  renderTimeButtons();
-  updateTotal();
+  selectedTimes=selectedTimes.filter(x=>x!==hour);
+ }else{
+  if(selectedTimes.length===0){
+   selectedTimes=[hour];
+  }else{
+   const min=Math.min(...selectedTimes);
+   const max=Math.max(...selectedTimes);
+
+   if(hour===min-1 || hour===max+1){
+    selectedTimes.push(hour);
+   }else{
+    alert("Дараалсан цаг сонгоно уу.");
+    return;
+   }
+  }
+ }
+ selectedTimes.sort((a,b)=>a-b);
+ renderTimeButtons();
+ updateTotal();
 }
 
 function renderTimeButtons(){
-  [...timeArea.children].forEach((btn,index)=>{
-    const hour=Number(btn.textContent.slice(0,2));
-    btn.classList.toggle("selected",selectedTimes.includes(hour));
-  });
+ [...timeArea.children].forEach(btn=>{
+  const hour=Number(btn.textContent.slice(0,2));
+  btn.classList.toggle("selected",selectedTimes.includes(hour));
+ });
 }
 
 function updateTotal(){
-  const count=selectedTables.length;
-  const hours=selectedTimes.length;
-  const total=count*hours*PRICE;
+ const count=selectedTables.length;
+ const hours=selectedTimes.length;
+ const total=count*hours*PRICE;
 
-  document.getElementById("tableCount").textContent=count+" ширээ";
-  document.getElementById("duration").textContent=hours+" цаг";
-  document.getElementById("total").textContent=total.toLocaleString("mn-MN")+"₮";
+ document.getElementById("tableCount").textContent=count+" ширээ";
+ document.getElementById("duration").textContent=hours+" цаг";
+ document.getElementById("total").textContent=total.toLocaleString("mn-MN")+"₮";
 
-  if(hours>0){
-    const start=String(selectedTimes[0]).padStart(2,"0")+":00";
-    const end=String(selectedTimes[selectedTimes.length-1]+1).padStart(2,"0")+":00";
-    document.getElementById("durationText").textContent=
-      "Сонгосон цаг: "+start+" – "+end+" ("+hours+" цаг)";
-  }else{
-    document.getElementById("durationText").textContent="Одоогоор цаг сонгоогүй байна.";
-  }
-}
+ const phone=phoneInput.value.trim();
+ document.getElementById("phoneSummary").textContent=phone||"Оруулаагүй";
 
-function sendBooking(){
-  if(!dateInput.value){
-    alert("Өдөр сонгоно уу.");
-    return;
-  }
-  if(selectedTables.length===0){
-    alert("Ширээ сонгоно уу.");
-    return;
-  }
-  if(selectedTimes.length===0){
-    alert("Цаг сонгоно уу.");
-    return;
-  }
-
+ if(hours>0){
   const start=String(selectedTimes[0]).padStart(2,"0")+":00";
   const end=String(selectedTimes[selectedTimes.length-1]+1).padStart(2,"0")+":00";
-  const total=selectedTables.length*selectedTimes.length*PRICE;
+  document.getElementById("durationText").textContent=
+   "Сонгосон цаг: "+start+" – "+end+" ("+hours+" цаг)";
+ }else{
+  document.getElementById("durationText").textContent="Одоогоор цаг сонгоогүй байна.";
+ }
+}
 
-  alert(
-    "Захиалгын мэдээлэл\n"+
-    "Өдөр: "+dateInput.value+"\n"+
-    "Ширээ: "+selectedTables.join(", ")+"\n"+
-    "Цаг: "+start+" – "+end+"\n"+
-    "Нийт: "+total.toLocaleString("mn-MN")+"₮\n\n"+
-    "Энэ бол загварын туршилтын хүсэлт. Одоогоор серверт хадгалагдахгүй."
-  );
+phoneInput.addEventListener("input",()=>{
+ phoneInput.value=phoneInput.value.replace(/\D/g,"").slice(0,8);
+ updateTotal();
+});
+
+function sendBooking(){
+ const phone=phoneInput.value.trim();
+
+ if(!/^\d{8}$/.test(phone)){
+  alert("Утасны дугаараа 8 оронтой зөв оруулна уу.");
+  phoneInput.focus();
+  return;
+ }
+
+ if(!dateInput.value){
+  alert("Өдөр сонгоно уу.");
+  return;
+ }
+
+ if(selectedTables.length===0){
+  alert("Ширээ сонгоно уу.");
+  return;
+ }
+
+ if(selectedTimes.length===0){
+  alert("Цаг сонгоно уу.");
+  return;
+ }
+
+ const start=String(selectedTimes[0]).padStart(2,"0")+":00";
+ const end=String(selectedTimes[selectedTimes.length-1]+1).padStart(2,"0")+":00";
+ const total=selectedTables.length*selectedTimes.length*PRICE;
+
+ alert(
+  "ЗАХИАЛГЫН МЭДЭЭЛЭЛ\n\n"+
+  "Утас: "+phone+"\n"+
+  "Өдөр: "+dateInput.value+"\n"+
+  "Ширээ: "+selectedTables.sort((a,b)=>a-b).join(", ")+"\n"+
+  "Цаг: "+start+" - "+end+"\n"+
+  "Нийт: "+total.toLocaleString("mn-MN")+"₮\n\n"+
+  "Энэ бол туршилтын загвар. Захиалга серверт хадгалагдаагүй."
+ );
 }
 
 const today=new Date();
 const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000)
-  .toISOString().split("T")[0];
+ .toISOString().split("T")[0];
+
 dateInput.min=localDate;
 dateInput.value=localDate;
 dateInput.addEventListener("change",renderTimes);
 
 renderTimes();
+updateTotal();
 </script>
+
 </body>
 </html>
